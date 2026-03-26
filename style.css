@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Permanent Marker", cursive;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    padding: 20px;
+}
+
+.gradient-text {
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(270deg, #38bdf8, #6366f1, #ec4899, #38bdf8);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+.tagline {
+    color: #94a3b8;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#textBox {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+#myBtn {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    background: #38bdf8;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#myBtn:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px);
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.2);
+    border-top: 4px solid #38bdf8;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: none;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.card {
+    display: none;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    animation: fadeIn 0.5s ease;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card img {
+    width: 120px;
+    margin-bottom: 10px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.card h2 {
+    margin: 10px 0;
+    text-transform: capitalize;
+}
+
+.type {
+    color: #38bdf8;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.error-text {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: center;
+    animation: fadeIn 0.5s ease forwards;
+    letter-spacing: 0.5px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    gap: 10px;
+    width: 100%;
+}
+
+.stat-name {
+    width: 70px;
+    text-align: left;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.stat-bar-bg {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 14px;
+}
+
+.stat-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    border-radius: 12px;
+    width: 0%;
+    transition: width 1s ease;
+}
+
+.pokemon-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .app { max-width: 340px; }
+    .gradient-text { font-size: 1.8rem; }
+    .card img { width: 100px; height: 100px; }
+    .stat-name { width: 60px; font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+    .app { max-width: 100%; padding: 10px; }
+    .gradient-text { font-size: 1.5rem; }
+    .card img { width: 80px; height: 80px; }
+    .stat-name { width: 50px; font-size: 11px; }
+    #textBox { padding: 10px; font-size: 14px; }
+    #myBtn { padding: 10px 14px; font-size: 14px; }
+}

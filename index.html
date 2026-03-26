@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeVault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Bitcount+Grid+Double:wght@100..900&family=Bungee&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Kalam:wght@300;400;700&family=Kode+Mono:wght@400..700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&family=Story+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="app">
+
+        <header>
+            <h1>PokeVault</h1>
+            <p class="tagline gradient-text">Explore every Pokémon instantly</p>
+        </header>
+
+        <div class="search">
+            <input type="text" id="textBox" placeholder="Search Pokémon...">
+            <button id="myBtn" onclick="fetchData()">Search</button>
+        </div>
+
+        <!-- LOADING -->
+        <div class="loader" id="loader"></div>
+
+        <!-- CARD -->
+        <div class="card" id="pokemonCard"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
